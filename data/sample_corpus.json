@@ -1,0 +1,122 @@
+[
+  {
+    "id": "rag-basics",
+    "title": "Retrieval-Augmented Generation",
+    "text": "Retrieval-augmented generation, or RAG, combines a retriever with a language model. The retriever fetches relevant passages from a corpus and the model conditions its answer on those passages. RAG reduces hallucination because answers are grounded in retrieved evidence instead of only model memory. A typical RAG pipeline chunks documents, embeds the chunks, indexes them in a vector store, and retrieves the top matches for each query."
+  },
+  {
+    "id": "calibration",
+    "title": "Model Calibration",
+    "text": "A model is calibrated when its predicted confidence matches its empirical accuracy. If a model says it is 80 percent confident on many predictions, about 80 percent of them should be correct. Expected calibration error, or ECE, measures the weighted average gap between confidence and accuracy across bins. Temperature scaling is a simple post-hoc method that divides logits by a learned temperature to improve calibration without retraining."
+  },
+  {
+    "id": "abstention",
+    "title": "Selective Prediction and Abstention",
+    "text": "Selective prediction lets a model abstain on inputs it is unsure about, trading coverage for accuracy. Coverage is the fraction of queries the model answers. The risk-coverage curve plots error rate against coverage and summarises the trade-off. Abstention is valuable in medical, legal and financial settings where a wrong answer costs more than no answer."
+  },
+  {
+    "id": "bm25",
+    "title": "BM25 Ranking",
+    "text": "BM25 is a probabilistic ranking function used in information retrieval. It scores documents by term frequency saturation and document length normalisation, weighted by inverse document frequency. BM25 remains a strong baseline for keyword search and complements dense retrieval in hybrid systems. The parameters k1 and b control term frequency saturation and length normalisation."
+  },
+  {
+    "id": "embeddings",
+    "title": "Dense Embeddings",
+    "text": "Dense embeddings map text to vectors so that semantically similar passages sit close together. Sentence transformers train bi-encoders with contrastive objectives to produce such embeddings. Cosine similarity between query and passage vectors is the usual relevance score. Dense retrieval handles paraphrases better than keyword matching but can miss exact terms like error codes."
+  },
+  {
+    "id": "chunking",
+    "title": "Document Chunking",
+    "text": "Chunking splits documents into passages small enough to embed and retrieve precisely. Chunks that are too large dilute relevance, while chunks that are too small lose context. Overlap between consecutive chunks preserves sentences that cross boundaries. A common starting point is 300 to 600 characters per chunk with modest overlap."
+  },
+  {
+    "id": "vector-db",
+    "title": "Vector Databases",
+    "text": "A vector database indexes embeddings for approximate nearest neighbour search. HNSW graphs are a popular index structure offering fast queries with high recall. Vector databases store metadata alongside vectors so results can be filtered by source, date or permissions. Popular options include FAISS, pgvector, Qdrant and Milvus."
+  },
+  {
+    "id": "hallucination",
+    "title": "Hallucination in LLMs",
+    "text": "Hallucination is when a language model produces fluent text that is factually wrong or unsupported. Grounding answers in retrieved citations and verifying each claim against its source reduces hallucination. Faithfulness metrics check whether generated claims are entailed by the provided context. Models hallucinate more when the context is missing, noisy or contradictory."
+  },
+  {
+    "id": "brier",
+    "title": "Brier Score",
+    "text": "The Brier score is the mean squared error between predicted probabilities and binary outcomes. Lower Brier scores indicate better probabilistic predictions. It decomposes into calibration and refinement components. Unlike accuracy, the Brier score rewards honest uncertainty instead of overconfident guessing."
+  },
+  {
+    "id": "reranking",
+    "title": "Cross-Encoder Reranking",
+    "text": "A cross-encoder reranker scores query-passage pairs jointly, which is more accurate than bi-encoder similarity but slower. Reranking the top fifty retrieved passages down to five is a common pattern. Hybrid retrieval plus reranking usually beats either stage alone. Latency budgets decide how many candidates can be reranked."
+  },
+  {
+    "id": "context-rot",
+    "title": "Context Rot",
+    "text": "Context rot describes how model performance degrades as irrelevant or stale context accumulates in the prompt. Distractor passages that are topically similar but do not contain the answer are especially harmful. Pruning low-scoring chunks before generation mitigates context rot. Lost-in-the-middle effects mean models attend less to evidence buried in long contexts."
+  },
+  {
+    "id": "eval-harness",
+    "title": "Evaluating RAG Systems",
+    "text": "RAG evaluation separates retrieval quality from generation quality. Retrieval metrics include recall at k and mean reciprocal rank. Generation metrics include faithfulness, answer relevance and citation precision. Adversarial suites with typos, distractors and unanswerable questions expose failure modes that clean benchmarks hide."
+  },
+  {
+    "id": "python-typing",
+    "title": "Python Type Hints",
+    "text": "Type hints annotate function signatures so tools like mypy can catch errors before runtime. Dataclasses generate boilerplate for simple data containers. Pydantic validates data at runtime using type annotations. Type hints do not affect execution speed but improve maintainability in large codebases."
+  },
+  {
+    "id": "fastapi",
+    "title": "FastAPI Services",
+    "text": "FastAPI is a Python web framework built on Starlette and Pydantic. It generates OpenAPI documentation automatically from type hints. Uvicorn serves FastAPI applications using the ASGI protocol. Dependency injection in FastAPI simplifies testing by letting tests override services."
+  },
+  {
+    "id": "docker",
+    "title": "Docker Containers",
+    "text": "Docker packages an application with its dependencies into a portable image. A Dockerfile describes the build steps layer by layer. Docker Compose runs multi-container applications from a single YAML file. Small base images like python slim reduce image size and attack surface."
+  },
+  {
+    "id": "postgres",
+    "title": "PostgreSQL Indexes",
+    "text": "PostgreSQL B-tree indexes speed up equality and range queries on indexed columns. The EXPLAIN ANALYZE command shows the actual query plan and timing. Partial indexes index only rows matching a predicate, saving space. pgvector adds vector similarity search to PostgreSQL."
+  },
+  {
+    "id": "transformers",
+    "title": "Transformer Architecture",
+    "text": "Transformers process sequences using self-attention, letting every token attend to every other token. Multi-head attention runs several attention patterns in parallel. Positional encodings inject word order information. The architecture underpins modern language models like BERT and GPT."
+  },
+  {
+    "id": "gradient-descent",
+    "title": "Gradient Descent",
+    "text": "Gradient descent optimises model parameters by stepping against the gradient of the loss. The learning rate controls step size and strongly affects convergence. Adam adapts per-parameter learning rates using moment estimates. Mini-batch training balances gradient noise against hardware efficiency."
+  },
+  {
+    "id": "overfitting",
+    "title": "Overfitting and Regularisation",
+    "text": "Overfitting occurs when a model memorises training data and generalises poorly. Regularisation techniques include weight decay, dropout and early stopping. Cross-validation estimates generalisation by rotating held-out folds. More data usually helps more than stronger regularisation."
+  },
+  {
+    "id": "sql-joins",
+    "title": "SQL Joins",
+    "text": "An inner join returns rows with matches in both tables. A left join keeps all rows from the left table and fills unmatched right columns with nulls. Join conditions should use indexed keys for performance. Self joins compare rows within the same table."
+  },
+  {
+    "id": "citations",
+    "title": "Citation Verification",
+    "text": "Citation verification checks that each generated claim is supported by the passage it cites. Token overlap is a cheap proxy, while natural language inference models give stronger entailment checks. Unsupported claims should be removed or trigger abstention. Citation precision measures the fraction of citations that genuinely support their claims."
+  },
+  {
+    "id": "typo-robustness",
+    "title": "Typo Robustness",
+    "text": "Real users misspell queries, so retrieval must tolerate typos. Character n-gram features make TF-IDF robust to small spelling errors. Spell correction before retrieval is another defence. Evaluating with typo-perturbed queries reveals brittle keyword dependence."
+  },
+  {
+    "id": "latency",
+    "title": "Latency Budgets",
+    "text": "Latency budgets allocate milliseconds across retrieval, reranking and generation. p95 latency matters more than the mean for user experience. Caching embeddings and precomputing indexes keep retrieval fast. Streaming tokens hides generation latency from users."
+  },
+  {
+    "id": "open-source",
+    "title": "Open Source Licensing",
+    "text": "The MIT license permits reuse with attribution and minimal restrictions. Apache 2.0 adds an explicit patent grant. Copyleft licenses like GPL require derivative works to stay open. Choosing a license early avoids adoption friction for portfolio projects."
+  }
+]
