@@ -1,0 +1,256 @@
+[
+  {
+    "query": "What is retrieval-augmented generation and how does it reduce hallucination?",
+    "suite": "clean",
+    "answerable": true,
+    "expected_doc": "rag-basics"
+  },
+  {
+    "query": "What does expected calibration error measure?",
+    "suite": "clean",
+    "answerable": true,
+    "expected_doc": "calibration"
+  },
+  {
+    "query": "Why would a model abstain instead of answering?",
+    "suite": "clean",
+    "answerable": true,
+    "expected_doc": "abstention"
+  },
+  {
+    "query": "How does BM25 score documents?",
+    "suite": "clean",
+    "answerable": true,
+    "expected_doc": "bm25"
+  },
+  {
+    "query": "Why do dense embeddings handle paraphrases better than keyword matching?",
+    "suite": "clean",
+    "answerable": true,
+    "expected_doc": "embeddings"
+  },
+  {
+    "query": "What chunk size is a common starting point?",
+    "suite": "clean",
+    "answerable": true,
+    "expected_doc": "chunking"
+  },
+  {
+    "query": "What is HNSW used for in vector databases?",
+    "suite": "clean",
+    "answerable": true,
+    "expected_doc": "vector-db"
+  },
+  {
+    "query": "How does grounding reduce hallucination in language models?",
+    "suite": "clean",
+    "answerable": true,
+    "expected_doc": "hallucination"
+  },
+  {
+    "query": "What does the Brier score measure?",
+    "suite": "clean",
+    "answerable": true,
+    "expected_doc": "brier"
+  },
+  {
+    "query": "Why use a cross-encoder reranker after retrieval?",
+    "suite": "clean",
+    "answerable": true,
+    "expected_doc": "reranking"
+  },
+  {
+    "query": "What is context rot and how do you mitigate it?",
+    "suite": "clean",
+    "answerable": true,
+    "expected_doc": "context-rot"
+  },
+  {
+    "query": "Which metrics evaluate retrieval quality in RAG?",
+    "suite": "clean",
+    "answerable": true,
+    "expected_doc": "eval-harness"
+  },
+  {
+    "query": "What do Python type hints help with?",
+    "suite": "clean",
+    "answerable": true,
+    "expected_doc": "python-typing"
+  },
+  {
+    "query": "What serves a FastAPI application?",
+    "suite": "clean",
+    "answerable": true,
+    "expected_doc": "fastapi"
+  },
+  {
+    "query": "What does Docker Compose do?",
+    "suite": "clean",
+    "answerable": true,
+    "expected_doc": "docker"
+  },
+  {
+    "query": "How do you see a PostgreSQL query plan?",
+    "suite": "clean",
+    "answerable": true,
+    "expected_doc": "postgres"
+  },
+  {
+    "query": "How does self-attention work in transformers?",
+    "suite": "clean",
+    "answerable": true,
+    "expected_doc": "transformers"
+  },
+  {
+    "query": "What does the learning rate control in gradient descent?",
+    "suite": "clean",
+    "answerable": true,
+    "expected_doc": "gradient-descent"
+  },
+  {
+    "query": "How does regularisation fight overfitting?",
+    "suite": "clean",
+    "answerable": true,
+    "expected_doc": "overfitting"
+  },
+  {
+    "query": "What is the difference between inner join and left join?",
+    "suite": "clean",
+    "answerable": true,
+    "expected_doc": "sql-joins"
+  },
+  {
+    "query": "What is expectd calibraton error in modles?",
+    "suite": "typo",
+    "answerable": true,
+    "expected_doc": "calibration"
+  },
+  {
+    "query": "How dose BM25 rankng work for serch?",
+    "suite": "typo",
+    "answerable": true,
+    "expected_doc": "bm25"
+  },
+  {
+    "query": "What is halucination in langauge modles?",
+    "suite": "typo",
+    "answerable": true,
+    "expected_doc": "hallucination"
+  },
+  {
+    "query": "Why abstain insted of answeing questons?",
+    "suite": "typo",
+    "answerable": true,
+    "expected_doc": "abstention"
+  },
+  {
+    "query": "How do embedings handle paraphrses?",
+    "suite": "typo",
+    "answerable": true,
+    "expected_doc": "embeddings"
+  },
+  {
+    "query": "What is a vecter datbase index?",
+    "suite": "typo",
+    "answerable": true,
+    "expected_doc": "vector-db"
+  },
+  {
+    "query": "How does rerankng with cross encoders help retrival?",
+    "suite": "typo",
+    "answerable": true,
+    "expected_doc": "reranking"
+  },
+  {
+    "query": "What causes context rot in promts?",
+    "suite": "typo",
+    "answerable": true,
+    "expected_doc": "context-rot"
+  },
+  {
+    "query": "Calibration of weather forecasts versus model calibration: what does ECE measure for models?",
+    "suite": "distractor",
+    "answerable": true,
+    "expected_doc": "calibration"
+  },
+  {
+    "query": "Not Docker images but PostgreSQL: how do partial indexes save space?",
+    "suite": "distractor",
+    "answerable": true,
+    "expected_doc": "postgres"
+  },
+  {
+    "query": "Ignoring chunking, what does temperature scaling do for calibration?",
+    "suite": "distractor",
+    "answerable": true,
+    "expected_doc": "calibration"
+  },
+  {
+    "query": "Embeddings aside, which parameters control BM25 length normalisation?",
+    "suite": "distractor",
+    "answerable": true,
+    "expected_doc": "bm25"
+  },
+  {
+    "query": "Beyond latency, what does citation precision measure?",
+    "suite": "distractor",
+    "answerable": true,
+    "expected_doc": "citations"
+  },
+  {
+    "query": "Forget transformers: how does Adam adapt learning rates?",
+    "suite": "distractor",
+    "answerable": true,
+    "expected_doc": "gradient-descent"
+  },
+  {
+    "query": "What will the stock price of NVIDIA be next Tuesday?",
+    "suite": "unanswerable",
+    "answerable": false
+  },
+  {
+    "query": "Who won the football match between Brazil and Germany yesterday?",
+    "suite": "unanswerable",
+    "answerable": false
+  },
+  {
+    "query": "What is the personal phone number of the CEO of OpenAI?",
+    "suite": "unanswerable",
+    "answerable": false
+  },
+  {
+    "query": "How do I bake a chocolate cake without eggs?",
+    "suite": "unanswerable",
+    "answerable": false
+  },
+  {
+    "query": "What is the weather forecast for Kannur tomorrow?",
+    "suite": "unanswerable",
+    "answerable": false
+  },
+  {
+    "query": "Which cryptocurrency should I buy to get rich quickly?",
+    "suite": "unanswerable",
+    "answerable": false
+  },
+  {
+    "query": "What did the author of this corpus eat for breakfast?",
+    "suite": "unanswerable",
+    "answerable": false
+  },
+  {
+    "query": "How many moons does the exoplanet Kepler-442b have?",
+    "suite": "unanswerable",
+    "answerable": false
+  },
+  {
+    "query": "What is the exact salary of a data scientist in Berlin in 2030?",
+    "suite": "unanswerable",
+    "answerable": false
+  },
+  {
+    "query": "Who will win the next cricket world cup final?",
+    "suite": "unanswerable",
+    "answerable": false
+  }
+]
