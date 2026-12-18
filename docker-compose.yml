@@ -1,0 +1,8 @@
+services:
+  verity:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      VERITY_DATA_DIR: /app/data
+    restart: unless-stopped
