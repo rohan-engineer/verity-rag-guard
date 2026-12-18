@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "verity-rag-guard"
+version = "0.1.0"
+description = "Verity — a RAG reliability & abstention gateway with calibrated confidence and citation verification"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [{ name = "Rohan M" }]
+keywords = ["rag", "llm", "calibration", "abstention", "retrieval", "evaluation"]
+dependencies = [
+    "numpy>=1.24",
+    "scikit-learn>=1.3",
+    "fastapi>=0.110",
+    "pydantic>=2.0",
+    "uvicorn>=0.29",
+]
+
+[project.optional-dependencies]
+dense = ["sentence-transformers>=2.2"]
+dashboard = ["streamlit>=1.32"]
+dev = ["pytest>=8.0", "httpx>=0.27", "ruff>=0.4", "pre-commit>=3.6"]
+
+[project.scripts]
+verity = "verity.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/rohanm05/verity-rag-guard"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+verity = ["static/*.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+disallow_untyped_defs = true
