@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Verity — RAG Reliability Gateway</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:820px;margin:2rem auto;padding:0 1rem;background:#0b1020;color:#e6e9f5}
+h1{font-size:1.6rem} .card{background:#151b33;border:1px solid #2a3358;border-radius:12px;padding:1rem;margin:1rem 0}
+input{width:75%;padding:.6rem;border-radius:8px;border:1px solid #2a3358;background:#0b1020;color:#fff}
+button{padding:.6rem 1.2rem;border-radius:8px;border:0;background:#5b8cff;color:#fff;cursor:pointer}
+.bar{height:12px;background:#2a3358;border-radius:6px;overflow:hidden}.bar>div{height:100%;background:#37d67a}
+.abstain{color:#ffb020}.answer{color:#37d67a}small{color:#9aa3c7}li{margin:.3rem 0}
+</style></head><body>
+<h1>🛡️ Verity — answer only when the evidence earns it</h1>
+<div class="card">
+<input id="q" placeholder="Ask about RAG, calibration, retrieval…" value="What does expected calibration error measure?">
+<button onclick="ask()">Ask</button>
+<div id="out" style="margin-top:1rem"></div>
+</div>
+<script>
+async function ask(){
+  const q=document.getElementById('q').value;
+  const r=await fetch('/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:q})});
+  const d=await r.json(); const pct=Math.round(d.confidence*100);
+  let h=`<p class="${d.decision}"><b>${d.decision.toUpperCase()}</b>${d.abstain_reason?' — '+d.abstain_reason.replaceAll('_',' '):''}</p>`;
+  h+=`<p>Confidence ${pct}% · ${d.latency_ms} ms · ${d.pruned_count} distractor chunks pruned</p>`;
+  h+=`<div class="bar"><div style="width:${pct}%"></div></div>`;
+  if(d.answer)h+=`<p>${d.answer}</p>`;
+  if(d.citations.length){h+='<h3>Citations</h3><ul>'+d.citations.map(c=>`<li><b>[${c.chunk_id}]</b> ${c.title} <small>score ${c.score}</small><br><small>${c.text}</small></li>`).join('')+'</ul>';}
+  document.getElementById('out').innerHTML=h;
+}
+ask();
+</script></body></html>
